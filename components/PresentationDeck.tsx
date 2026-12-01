@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ChevronLeft, ChevronRight, Play, Square, RotateCcw, 
@@ -45,31 +45,23 @@ export function PresentationDeck() {
     return () => clearInterval(interval);
   }, [isTimerRunning]);
 
-  const nextSlide = useCallback(() => {
-    if (currentSlideIndex < slides.length - 1) {
-      setCurrentSlideIndex(prev => prev + 1);
-    }
-  }, [currentSlideIndex, slides.length]);
+  const nextSlide = () => {
+    setCurrentSlideIndex(prev => Math.min(prev + 1, slides.length - 1));
+  };
 
-  const prevSlide = useCallback(() => {
-    if (currentSlideIndex > 0) {
-      setCurrentSlideIndex(prev => prev - 1);
-    }
-  }, [currentSlideIndex]);
+  const prevSlide = () => {
+    setCurrentSlideIndex(prev => Math.max(prev - 1, 0));
+  };
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault();
-        if (currentSlideIndex < slides.length - 1) {
-          setCurrentSlideIndex(prev => prev + 1);
-        }
+        setCurrentSlideIndex(prev => Math.min(prev + 1, slides.length - 1));
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
-        if (currentSlideIndex > 0) {
-          setCurrentSlideIndex(prev => prev - 1);
-        }
+        setCurrentSlideIndex(prev => Math.max(prev - 1, 0));
       } else if (e.key === 'Home') {
         e.preventDefault();
         setCurrentSlideIndex(0);
@@ -84,7 +76,7 @@ export function PresentationDeck() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSlideIndex, slides.length]);
+  }, [slides.length]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
