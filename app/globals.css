@@ -2,9 +2,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @media print {
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
   body {
     background: white !important;
-    color: black !important;
+    color: #0f172a !important;
   }
   .no-print {
     display: none !important;
@@ -19,13 +23,17 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1cm;
+    padding: 1.5cm;
+    background: #ffffff !important;
   }
   .print-slide-box {
     break-inside: avoid;
     page-break-inside: avoid;
-    height: 47%;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: none !important;
+    height: 48%;
+    border: 2px solid #94a3b8 !important;
+    border-radius: 1rem !important;
+    padding: 1.25rem !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
   }
 }

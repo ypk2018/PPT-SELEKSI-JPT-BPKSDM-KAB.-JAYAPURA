@@ -124,21 +124,21 @@ export function PresentationDeck() {
       {/* Top Navigation / Presentation Control Bar */}
       <header className="no-print flex flex-wrap items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 shadow-sm gap-4">
         <div className="flex items-center gap-3">
-          <PemdaLogo className="w-11 h-11 shadow-md" showText={true} />
+          <PemdaLogo className="w-12 h-12 shadow-md" showText={true} />
         </div>
 
         {/* Center Deck Switcher Tabs */}
         <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
           <button
             onClick={() => handleDeckChange('bkpsdm')}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeDeck === 'bkpsdm' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}`}
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeDeck === 'bkpsdm' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-300 hover:text-slate-950'}`}
           >
             <Presentation className="w-4 h-4" />
             <span>PPT 1: Kepala BKPSDM</span>
           </button>
           <button
             onClick={() => handleDeckChange('asisten')}
-            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeDeck === 'asisten' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'}`}
+            className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeDeck === 'asisten' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-300 hover:text-slate-950'}`}
           >
             <Presentation className="w-4 h-4" />
             <span>PPT 2: Asisten Pemerintahan</span>
@@ -186,7 +186,7 @@ export function PresentationDeck() {
 
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-blue-700 text-white hover:bg-blue-800 rounded-lg transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-blue-700 text-white hover:bg-blue-800 rounded-lg transition-colors shadow-sm"
             title="Cetak 2 Slide per Lembar"
           >
             <Printer className="w-4 h-4" />
@@ -195,7 +195,7 @@ export function PresentationDeck() {
 
           <button
             onClick={toggleFullscreen}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 rounded-lg transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 rounded-lg transition-colors shadow-sm"
             title="Perbesar Seluruh Layar (Fullscreen)"
           >
             {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
@@ -222,20 +222,20 @@ export function PresentationDeck() {
           <PemdaWatermark />
 
           {/* Slide Header Ribbon */}
-          <div className="px-10 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-900/90 relative z-10">
+          <div className="px-10 pt-5 pb-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900 relative z-10 shadow-xs">
             <div className="flex items-center gap-3">
               <PemdaLogo className="w-10 h-10" />
               <div>
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
                   {activeDeck === 'bkpsdm' ? 'Seleksi JPTP Kepala BKPSDM' : 'Seleksi JPTP Asisten Pemerintahan'}
                 </span>
-                <div className="text-base md:text-xl font-bold tracking-widest text-blue-800 dark:text-blue-400 uppercase">
+                <div className="text-base md:text-xl font-extrabold tracking-wide text-blue-900 dark:text-blue-300 uppercase">
                   {currentSlide.category}
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-sm md:text-base font-mono font-semibold px-4 py-1.5 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-800">
+              <span className="text-sm md:text-base font-mono font-bold px-4 py-1.5 bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-200 rounded-full border border-blue-300 dark:border-blue-700">
                 Slide {currentSlideIndex + 1} / {slides.length}
               </span>
             </div>
@@ -256,32 +256,32 @@ export function PresentationDeck() {
                 {currentSlide.type === 'cover' && (
                   <div className="text-center max-w-6xl mx-auto space-y-8 my-auto">
                     <div className="flex justify-center mb-4">
-                      <PemdaLogo className="w-40 h-40 shadow-2xl ring-4 ring-amber-400/30" />
+                      <PemdaLogo className="w-40 h-40 shadow-2xl ring-4 ring-amber-400/40" />
                     </div>
                     <div className="space-y-5">
-                      <span className="inline-block px-6 py-2 text-sm font-bold tracking-widest bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 rounded-full uppercase shadow-sm">
+                      <span className="inline-block px-6 py-2 text-sm font-extrabold tracking-widest bg-blue-100 dark:bg-blue-900/60 text-blue-900 dark:text-blue-200 rounded-full uppercase shadow-sm border border-blue-300">
                         {currentSlide.category}
                       </span>
-                      <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
+                      <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif font-extrabold text-slate-900 dark:text-white leading-tight">
                         {currentSlide.title}
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-base md:text-xl text-slate-600 dark:text-slate-300 max-w-5xl mx-auto leading-relaxed">
+                        <p className="text-base md:text-xl text-slate-800 dark:text-slate-200 max-w-5xl mx-auto leading-relaxed font-medium">
                           {currentSlide.subtitle}
                         </p>
                       )}
                     </div>
                     
-                    <div className="pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-4xl mx-auto bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-md">
+                    <div className="pt-6 border-t border-slate-300 dark:border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-4xl mx-auto bg-slate-100 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-300 dark:border-slate-700 shadow-md">
                       <div>
-                        <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Disusun Oleh:</div>
-                        <div className="text-lg font-bold text-slate-900 dark:text-white">MAIKEL PAUL WALLY, S.Pd., M.Pd</div>
-                        <div className="text-sm text-slate-500 font-mono mt-0.5">NIP: 19781223 200312 1 006</div>
+                        <div className="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Disusun Oleh:</div>
+                        <div className="text-lg font-extrabold text-slate-900 dark:text-white">MAIKEL PAUL WALLY, S.Pd., M.Pd</div>
+                        <div className="text-sm text-slate-700 dark:text-slate-300 font-mono mt-0.5 font-bold">NIP: 19781223 200312 1 006</div>
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Jabatan Saat Ini:</div>
-                        <div className="text-lg font-bold text-slate-900 dark:text-white">Kepala Sekolah</div>
-                        <div className="text-sm text-blue-600 dark:text-blue-400 font-semibold mt-0.5">
+                        <div className="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Jabatan Saat Ini:</div>
+                        <div className="text-lg font-extrabold text-slate-900 dark:text-white">Kepala Sekolah</div>
+                        <div className="text-sm text-blue-800 dark:text-blue-300 font-bold mt-0.5">
                           {activeDeck === 'bkpsdm' ? 'Kandidat JPTP Kepala BKPSDM Kab. Jayapura' : 'Kandidat JPTP Asisten Pemerintahan Kab. Jayapura'}
                         </div>
                       </div>
@@ -293,12 +293,12 @@ export function PresentationDeck() {
                 {currentSlide.type === 'cards' && (
                   <div className="space-y-8 w-full my-auto">
                     <div className="space-y-3">
-                      <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white flex items-center gap-4">
+                      <h2 className="text-3xl md:text-4xl font-serif font-extrabold text-slate-900 dark:text-white flex items-center gap-4">
                         <PemdaLogo className="w-12 h-12" />
                         <span>{currentSlide.title}</span>
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 pl-16">
+                        <p className="text-lg md:text-xl text-slate-800 dark:text-slate-200 pl-16 font-semibold">
                           {currentSlide.subtitle}
                         </p>
                       )}
@@ -306,16 +306,16 @@ export function PresentationDeck() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
                       {currentSlide.cards?.map((card, idx) => (
-                        <div key={idx} className="bg-slate-50/95 dark:bg-slate-800/80 p-8 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between shadow-md hover:shadow-xl transition-shadow">
+                        <div key={idx} className="bg-slate-100 dark:bg-slate-800/90 p-8 rounded-2xl border-2 border-slate-300 dark:border-slate-700 flex flex-col justify-between shadow-lg">
                           <div>
-                            <div className="text-xs md:text-sm font-mono font-bold text-blue-600 dark:text-blue-400 mb-4 flex items-center justify-between">
+                            <div className="text-xs md:text-sm font-mono font-extrabold text-blue-800 dark:text-blue-400 mb-4 flex items-center justify-between">
                               <span>0{idx + 1}. FOKUS UTAMA</span>
-                              <div className="w-3 h-3 rounded-full bg-amber-500"></div>
+                              <div className="w-3.5 h-3.5 rounded-full bg-amber-500 shadow-xs"></div>
                             </div>
-                            <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-4 leading-snug">
+                            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-4 leading-snug">
                               {card.title}
                             </h3>
-                            <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                            <p className="text-base md:text-lg text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed font-medium">
                               {card.desc}
                             </p>
                           </div>
@@ -329,12 +329,12 @@ export function PresentationDeck() {
                 {currentSlide.type === 'grid' && (
                   <div className="space-y-6 w-full my-auto">
                     <div className="space-y-2">
-                      <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white flex items-center gap-4">
+                      <h2 className="text-3xl md:text-4xl font-serif font-extrabold text-slate-900 dark:text-white flex items-center gap-4">
                         <PemdaLogo className="w-12 h-12" />
                         <span>{currentSlide.title}</span>
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 pl-16">
+                        <p className="text-lg md:text-xl text-slate-800 dark:text-slate-200 pl-16 font-semibold">
                           {currentSlide.subtitle}
                         </p>
                       )}
@@ -342,12 +342,12 @@ export function PresentationDeck() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
                       {currentSlide.cards?.map((card, idx) => (
-                        <div key={idx} className="bg-slate-50/95 dark:bg-slate-800/60 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-md">
-                          <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-3">
-                            <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+                        <div key={idx} className="bg-slate-100 dark:bg-slate-800/80 p-6 rounded-2xl border-2 border-slate-300 dark:border-slate-700 shadow-md">
+                          <h3 className="text-lg md:text-xl font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-3">
+                            <span className="w-3.5 h-3.5 rounded-full bg-amber-500 shrink-0 shadow-xs"></span>
                             {card.title}
                           </h3>
-                          <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                          <p className="text-sm md:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
                             {card.desc}
                           </p>
                         </div>
@@ -360,33 +360,33 @@ export function PresentationDeck() {
                 {currentSlide.type === 'table' && (
                   <div className="space-y-6 w-full my-auto">
                     <div className="space-y-2">
-                      <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white flex items-center gap-4">
+                      <h2 className="text-3xl md:text-4xl font-serif font-extrabold text-slate-900 dark:text-white flex items-center gap-4">
                         <PemdaLogo className="w-12 h-12" />
                         <span>{currentSlide.title}</span>
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 pl-16">
+                        <p className="text-lg md:text-xl text-slate-800 dark:text-slate-200 pl-16 font-semibold">
                           {currentSlide.subtitle}
                         </p>
                       )}
                     </div>
 
-                    <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-2xl shadow-lg w-full">
+                    <div className="overflow-x-auto border-2 border-slate-300 dark:border-slate-700 rounded-2xl shadow-xl w-full bg-white dark:bg-slate-900">
                       <table className="w-full text-left border-collapse text-base md:text-lg">
                         <thead>
-                          <tr className="bg-blue-900 text-white">
+                          <tr className="bg-blue-900 text-white font-extrabold">
                             {currentSlide.tableHeaders?.map((th, idx) => (
-                              <th key={idx} className="px-6 py-5 font-semibold">
+                              <th key={idx} className="px-6 py-5 font-bold">
                                 {th}
                               </th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tbody className="divide-y-2 divide-slate-200 dark:divide-slate-800 font-medium">
                           {currentSlide.tableRows?.map((row, rIdx) => (
-                            <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white/95 dark:bg-slate-900/95' : 'bg-slate-50/95 dark:bg-slate-800/50'}>
+                            <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50 dark:bg-slate-800/70'}>
                               {row.map((cell, cIdx) => (
-                                <td key={cIdx} className={`px-6 py-5 ${cIdx === 0 ? 'font-mono font-bold text-center w-20' : cIdx === 2 ? 'text-amber-600 dark:text-amber-400 font-bold' : cIdx === 3 ? 'text-emerald-700 dark:text-emerald-400 font-extrabold' : 'text-slate-800 dark:text-slate-200'}`}>
+                                <td key={cIdx} className={`px-6 py-5 ${cIdx === 0 ? 'font-mono font-extrabold text-center w-20 text-slate-900 dark:text-white' : cIdx === 2 ? 'text-amber-700 dark:text-amber-400 font-extrabold' : cIdx === 3 ? 'text-emerald-800 dark:text-emerald-400 font-black' : 'text-slate-900 dark:text-slate-100 font-bold'}`}>
                                   {cell}
                                 </td>
                               ))}
@@ -405,11 +405,11 @@ export function PresentationDeck() {
                       <div className="flex justify-center mb-3">
                         <PemdaLogo className="w-20 h-20 shadow-xl" />
                       </div>
-                      <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white">
+                      <h2 className="text-3xl md:text-4xl font-serif font-extrabold text-slate-900 dark:text-white">
                         {currentSlide.title}
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400">
+                        <p className="text-lg md:text-xl text-slate-800 dark:text-slate-200 font-semibold">
                           {currentSlide.subtitle}
                         </p>
                       )}
@@ -417,11 +417,11 @@ export function PresentationDeck() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
                       {currentSlide.cards?.map((card, idx) => (
-                        <div key={idx} className="bg-slate-50/95 dark:bg-slate-800/70 p-8 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-md">
-                          <h3 className="text-lg md:text-xl font-bold text-blue-800 dark:text-blue-400 mb-4 uppercase tracking-wide">
+                        <div key={idx} className="bg-slate-100 dark:bg-slate-800/90 p-8 rounded-2xl border-2 border-slate-300 dark:border-slate-700 shadow-lg">
+                          <h3 className="text-lg md:text-xl font-extrabold text-blue-900 dark:text-blue-400 mb-4 uppercase tracking-wide">
                             {card.title}
                           </h3>
-                          <p className="text-base md:text-lg text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                          <p className="text-base md:text-lg text-slate-900 dark:text-slate-100 whitespace-pre-line leading-relaxed font-semibold">
                             {card.desc}
                           </p>
                         </div>
@@ -434,10 +434,10 @@ export function PresentationDeck() {
           </div>
 
           {/* Slide Footer / Navigation Controls */}
-          <div className="px-10 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-900/90 relative z-10">
+          <div className="px-10 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900 relative z-10 shadow-xs">
             <div className="flex items-center gap-3">
-              <BerAkhlakLogo className="scale-100 origin-left hidden sm:flex" />
-              <span className="text-xs md:text-sm text-slate-500 hidden md:inline">
+              <BerAkhlakLogo className="scale-100 origin-left hidden sm:flex shadow-xs" />
+              <span className="text-xs md:text-sm text-slate-700 dark:text-slate-300 font-bold hidden md:inline">
                 Pemerintah Kabupaten Jayapura · Seleksi JPTP 2026
               </span>
             </div>
@@ -446,20 +446,20 @@ export function PresentationDeck() {
               <button
                 onClick={prevSlide}
                 disabled={currentSlideIndex === 0}
-                className="flex items-center gap-1.5 px-6 py-3 text-sm md:text-base font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-6 py-3 text-sm md:text-base font-bold bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm text-slate-900 dark:text-white"
               >
                 <ChevronLeft className="w-5 h-5" />
                 <span>Sebelumnya</span>
               </button>
 
-              <span className="text-sm md:text-base font-mono font-bold text-slate-700 dark:text-slate-300 px-3">
+              <span className="text-sm md:text-base font-mono font-extrabold text-slate-900 dark:text-white px-3">
                 {currentSlideIndex + 1} / {slides.length}
               </span>
 
               <button
                 onClick={nextSlide}
                 disabled={currentSlideIndex === slides.length - 1}
-                className="flex items-center gap-1.5 px-6 py-3 text-sm md:text-base font-semibold bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-6 py-3 text-sm md:text-base font-bold bg-blue-700 text-white hover:bg-blue-800 rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-sm"
               >
                 <span>Berikutnya</span>
                 <ChevronRight className="w-5 h-5" />
@@ -475,20 +475,20 @@ export function PresentationDeck() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="no-print w-full max-w-7xl mt-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 p-4 rounded-xl shadow-lg flex items-start gap-3"
+              className="no-print w-full max-w-7xl mt-4 bg-amber-100 dark:bg-amber-950/60 border-2 border-amber-300 dark:border-amber-800 p-4 rounded-xl shadow-lg flex items-start gap-3"
             >
-              <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <BookOpen className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div className="flex-1">
-                <div className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wide mb-1">
+                <div className="text-xs font-extrabold text-amber-900 dark:text-amber-200 uppercase tracking-wide mb-1">
                   Catatan Presenter (Maikel Paul Wally) — Slide {currentSlideIndex + 1}
                 </div>
-                <p className="text-xs md:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-serif">
+                <p className="text-xs md:text-sm text-slate-900 dark:text-slate-100 leading-relaxed font-bold">
                   {currentSlide.speakerNotes}
                 </p>
               </div>
               <button 
                 onClick={() => setIsNotesOpen(false)}
-                className="text-xs text-amber-700 dark:text-amber-400 hover:underline font-semibold"
+                className="text-xs text-amber-900 dark:text-amber-300 hover:underline font-extrabold"
               >
                 Tutup
               </button>
@@ -497,43 +497,76 @@ export function PresentationDeck() {
         </AnimatePresence>
       </main>
 
-      {/* PRINT-ONLY CONTAINER: 2 slides per page */}
+      {/* PRINT-ONLY CONTAINER: Exact high-fidelity visual rendering of all slides, 2 slides per page */}
       <div className="print-only-container hidden print:block">
         {Array.from({ length: Math.ceil(slides.length / 2) }).map((_, pageIdx) => (
-          <div key={pageIdx} className="print-page flex flex-col justify-between h-screen w-full page-break-after">
+          <div key={pageIdx} className="print-page flex flex-col justify-between h-screen w-full page-break-after bg-white">
             {[0, 1].map(offset => {
               const slideIdx = pageIdx * 2 + offset;
               const s = slides[slideIdx];
               if (!s) return null;
               return (
-                <div key={s.id} className="print-slide-box border border-slate-300 p-6 rounded-xl bg-white flex flex-col justify-between h-[48%] mb-4 shadow-none">
-                  <div className="flex items-center justify-between border-b pb-2 mb-3">
+                <div key={s.id} className="print-slide-box border-2 border-slate-300 p-6 rounded-2xl bg-white flex flex-col justify-between h-[48%] mb-4 shadow-sm">
+                  {/* Print Slide Header */}
+                  <div className="flex items-center justify-between border-b-2 border-slate-200 pb-2 mb-3">
                     <div className="flex items-center gap-2">
-                      <PemdaLogo className="w-6 h-6" />
-                      <span className="text-xs font-bold text-blue-900 uppercase">{s.category}</span>
+                      <PemdaLogo className="w-8 h-8" />
+                      <div>
+                        <span className="text-[10px] font-bold text-amber-700 uppercase">Seleksi JPTP 2026</span>
+                        <div className="text-xs font-extrabold text-blue-900 uppercase">{s.category}</div>
+                      </div>
                     </div>
-                    <span className="text-xs font-mono font-bold text-slate-700">Slide {s.id} / {slides.length}</span>
+                    <span className="text-xs font-mono font-bold px-2 py-0.5 bg-blue-100 text-blue-900 rounded">Slide {s.id} / {slides.length}</span>
                   </div>
 
+                  {/* Print Slide Body */}
                   <div className="flex-1 flex flex-col justify-center">
-                    <h3 className="text-base font-serif font-bold text-slate-900 mb-1">{s.title}</h3>
-                    {s.subtitle && <p className="text-[11px] text-slate-600 mb-2">{s.subtitle}</p>}
+                    {s.type === 'cover' ? (
+                      <div className="text-center space-y-2">
+                        <h3 className="text-lg font-serif font-extrabold text-slate-900">{s.title}</h3>
+                        <p className="text-xs text-slate-700 font-medium">{s.subtitle}</p>
+                        <div className="text-xs font-bold text-slate-900 mt-2">MAIKEL PAUL WALLY, S.Pd., M.Pd (NIP: 19781223 200312 1 006)</div>
+                      </div>
+                    ) : (
+                      <>
+                        <h3 className="text-base font-serif font-extrabold text-slate-900 mb-1">{s.title}</h3>
+                        {s.subtitle && <p className="text-xs text-slate-700 mb-2 font-medium">{s.subtitle}</p>}
+                      </>
+                    )}
 
                     {s.cards && s.type !== 'cover' && (
-                      <div className="grid grid-cols-3 gap-2 mt-1">
+                      <div className="grid grid-cols-3 gap-2 mt-2">
                         {s.cards.map((c, cIdx) => (
-                          <div key={cIdx} className="bg-slate-50 p-2.5 rounded border border-slate-200 text-[10px]">
-                            <div className="font-bold text-blue-900 mb-1">{c.title}</div>
-                            <div className="text-slate-700 leading-tight">{c.desc}</div>
+                          <div key={cIdx} className="bg-slate-50 p-2.5 rounded-xl border-2 border-slate-200 text-[10px]">
+                            <div className="font-extrabold text-blue-900 mb-1">{c.title}</div>
+                            <div className="text-slate-800 leading-tight font-medium">{c.desc}</div>
                           </div>
                         ))}
                       </div>
                     )}
+
+                    {s.tableRows && (
+                      <table className="w-full text-[10px] border-collapse mt-2">
+                        <thead>
+                          <tr className="bg-blue-900 text-white font-bold">
+                            {s.tableHeaders?.map((th, i) => <th key={i} className="p-1.5">{th}</th>)}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.tableRows.map((r, rI) => (
+                            <tr key={rI} className="border-b border-slate-200">
+                              {r.map((cell, cI) => <td key={cI} className="p-1.5 text-slate-900 font-semibold">{cell}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
                   </div>
 
-                  <div className="border-t pt-2 flex items-center justify-between text-[9px] text-slate-500">
+                  {/* Print Slide Footer */}
+                  <div className="border-t-2 border-slate-200 pt-2 flex items-center justify-between text-[10px] text-slate-700 font-bold">
                     <span>Seleksi JPTP 2026 · Maikel Paul Wally, S.Pd., M.Pd</span>
-                    <span>Pemerintah Kabupaten Jayapura</span>
+                    <span>Pemerintah Kabupaten Jayapura · Kenambai Umbai</span>
                   </div>
                 </div>
               );
