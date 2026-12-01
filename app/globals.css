@@ -9,12 +9,23 @@
   .no-print {
     display: none !important;
   }
-  .slide-container {
-    break-after: page;
+  .print-only-container {
+    display: block !important;
+  }
+  .print-page {
     page-break-after: always;
+    break-after: page;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1cm;
+  }
+  .print-slide-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    height: 47%;
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
-    border: none !important;
-    height: 100vh !important;
-    width: 100vw !important;
   }
 }

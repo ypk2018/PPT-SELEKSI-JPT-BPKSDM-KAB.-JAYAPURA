@@ -26,7 +26,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 2,
-    category: "BAB I · PENDAHULUAN",
+    category: "PENDAHULUAN",
     title: "Urgensi dan Kedudukan Strategis Jabatan Kepala BKPSDM",
     subtitle: "BKPSDM bukan sekadar unit administrasi rutin, melainkan mitra strategis SDM Pemerintah Kabupaten Jayapura.",
     type: "cards",
@@ -48,7 +48,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 3,
-    category: "BAB I · ANALISIS FAKTUAL",
+    category: "ANALISIS FAKTUAL",
     title: "Permasalahan Penyelenggaraan Tupoksi BKPSDM",
     subtitle: "Identifikasi komprehensif 6 tantangan mendasar yang menghambat birokrasi profesional di Kabupaten Jayapura.",
     type: "grid",
@@ -64,7 +64,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 4,
-    category: "BAB II · PEMIKIRAN STRATEGIS",
+    category: "PEMIKIRAN STRATEGIS",
     title: "Visi Daerah & Langkah Konkret Kepemimpinan",
     subtitle: "Visi: 'Mewujudkan Kabupaten Jayapura yang Berkualitas, Sejahtera, dan Berbudaya'",
     type: "cards",
@@ -86,7 +86,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 5,
-    category: "BAB II · TARGET KINERJA",
+    category: "TARGET KINERJA",
     title: "Indikator Tujuan Strategis BKPSDM (3–5 Tahun)",
     subtitle: "Peta jalan terukur untuk mendongkrak indeks tata kelola kepegawaian daerah.",
     type: "table",
@@ -102,7 +102,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 6,
-    category: "BAB II · AGENDA KERJA",
+    category: "AGENDA KERJA",
     title: "Agenda Kerja Berjenjang Berbasis Skala Prioritas",
     subtitle: "Tahapan implementasi strategis dari Quick Wins hingga pencapaian ASN World Class.",
     type: "cards",
@@ -124,7 +124,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 7,
-    category: "BAB II · KEBIJAKAN UMUM",
+    category: "KEBIJAKAN UMUM",
     title: "Kerangka Regulasi & Kebijakan Afirmatif",
     subtitle: "Landasan hukum operasional dan afirmasi kepegawaian di Kabupaten Jayapura.",
     type: "cards",
@@ -146,7 +146,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 8,
-    category: "BAB II · STRATEGI PENDEKATAN",
+    category: "STRATEGI PENDEKATAN",
     title: "Pendekatan Sistem, KISS & Sosio-Kultural",
     subtitle: "Memadukan kerangka sistem holistik, pemecahan ego-sektoral, dan kearifan lokal Kenambai Umbai.",
     type: "cards",
@@ -164,7 +164,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 9,
-    category: "BAB II · PROGRAM UNGGULAN",
+    category: "PROGRAM UNGGULAN",
     title: "5 Terobosan Inovatif Kepemimpinan Kepala BKPSDM",
     subtitle: "Inisiatif strategis untuk mengakselerasi transformasi SDM aparatur di Kabupaten Jayapura.",
     type: "grid",
@@ -179,7 +179,7 @@ export const slides: SlideData[] = [
   },
   {
     id: 10,
-    category: "BAB III · PENUTUP",
+    category: "PENUTUP",
     title: "Kesimpulan & Komitmen Pengabdian",
     subtitle: "Mewujudkan birokrasi Kabupaten Jayapura yang Profesional, Berintegritas, dan Berkinerja Tinggi.",
     type: "conclusion",
@@ -190,7 +190,7 @@ export const slides: SlideData[] = [
       },
       {
         title: "Komitmen Kepemimpinan",
-        desc: "Sebagai calon Kepala BKPSDM Kabupaten Jayapura, saya siap mengabdikan seluruh potensi, integritas, dan kompetensi untuk mengawal agenda transformasi ini demi terwujudnya Kabupaten Jayapura yang Berkualitas, Sejahtera, dan Berbudaya."
+        desc: "As calon Kepala BKPSDM Kabupaten Jayapura, saya siap mengabdikan seluruh potensi, integritas, dan kompetensi untuk mengawal agenda transformasi ini demi terwujudnya Kabupaten Jayapura yang Berkualitas, Sejahtera, dan Berbudaya."
       }
     ],
     speakerNotes: "Sebagai penutup, transformasi ASN ini adalah keharusan strategis. Dengan dukungan Pejabat Pembina Kepegawaian dan seluruh Perangkat Daerah, saya siap membawa BKPSDM Kabupaten Jayapura menjadi penggerak utama birokrasi berkinerja tinggi. Terima kasih."

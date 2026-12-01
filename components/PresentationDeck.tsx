@@ -6,7 +6,8 @@ import {
   ChevronLeft, ChevronRight, Play, Square, RotateCcw, 
   Maximize, Minimize, Printer, Grid, FileText, Sparkles, 
   User, Award, Building2, CheckCircle2, Clock, Volume2, 
-  BookOpen, ShieldCheck, Download, ExternalLink, HelpCircle
+  BookOpen, ShieldCheck, Download, ExternalLink, HelpCircle,
+  ZoomIn, ZoomOut
 } from 'lucide-react';
 import { slides, SlideData } from './slides';
 import { PemdaLogo, PemdaWatermark, BerAkhlakLogo } from './PemdaLogo';
@@ -19,6 +20,7 @@ export function PresentationDeck() {
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState<number>(100); // 80 to 130
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentSlide = slides[currentSlideIndex];
@@ -97,15 +99,23 @@ export function PresentationDeck() {
     window.print();
   };
 
+  const handleZoomIn = () => {
+    setZoomLevel(prev => Math.min(prev + 10, 130));
+  };
+
+  const handleZoomOut = () => {
+    setZoomLevel(prev => Math.max(prev - 10, 80));
+  };
+
   return (
     <div 
       ref={containerRef}
       className={`min-h-screen flex flex-col transition-colors duration-300 ${darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}
     >
       {/* Top Navigation / Presentation Control Bar */}
-      <header className="no-print flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40 shadow-sm">
+      <header className="no-print flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 shadow-sm">
         <div className="flex items-center gap-3">
-          <PemdaLogo className="w-11 h-11 shadow-md" showText={true} />
+          <PemdaLogo className="w-12 h-12 shadow-md" showText={true} />
         </div>
 
         {/* Center: BerAKHLAK badge & Timer */}
@@ -133,6 +143,25 @@ export function PresentationDeck() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          {/* Zoom Controls */}
+          <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700">
+            <button
+              onClick={handleZoomOut}
+              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors"
+              title="Zoom Out (-)"
+            >
+              <ZoomOut className="w-4 h-4" />
+            </button>
+            <span className="px-2 text-xs font-mono font-medium">{zoomLevel}%</span>
+            <button
+              onClick={handleZoomIn}
+              className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors"
+              title="Zoom In (+)"
+            >
+              <ZoomIn className="w-4 h-4" />
+            </button>
+          </div>
+
           <button
             onClick={() => setIsGridOpen(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors"
@@ -153,11 +182,11 @@ export function PresentationDeck() {
 
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors"
-            title="Print / Export PDF"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-blue-700 text-white hover:bg-blue-800 rounded-lg transition-colors shadow-sm"
+            title="Print / Export PDF (2 Slides per page)"
           >
             <Printer className="w-4 h-4" />
-            <span className="hidden sm:inline">Cetak</span>
+            <span>Cetak (2 Per Lembar)</span>
           </button>
 
           <button
@@ -177,18 +206,21 @@ export function PresentationDeck() {
         </div>
       </header>
 
-      {/* Main Slide Workspace */}
-      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden">
-        <div className="w-full max-w-6xl aspect-[16/9] bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden relative slide-container">
+      {/* Main Slide Workspace (Screen View) */}
+      <main className="no-print flex-1 flex flex-col items-center justify-center p-4 md:p-6 relative overflow-auto">
+        <div 
+          className="w-full max-w-7xl aspect-[16/9] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden relative slide-container transition-transform duration-200"
+          style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'center center' }}
+        >
           
           {/* Subtle Official Logo Watermark Background */}
           <PemdaWatermark />
 
           {/* Slide Header Ribbon */}
-          <div className="px-8 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-900/80 relative z-10">
+          <div className="px-10 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-900/90 relative z-10">
             <div className="flex items-center gap-3">
-              <PemdaLogo className="w-7 h-7" />
-              <span className="text-xs font-bold tracking-widest text-blue-800 dark:text-blue-400 uppercase">
+              <PemdaLogo className="w-8 h-8" />
+              <span className="text-xs md:text-sm font-bold tracking-widest text-blue-800 dark:text-blue-400 uppercase">
                 {currentSlide.category}
               </span>
             </div>
@@ -200,7 +232,7 @@ export function PresentationDeck() {
           </div>
 
           {/* Slide Body Content with Framer Motion Animation */}
-          <div className="flex-1 px-8 py-6 overflow-y-auto flex flex-col justify-center relative z-10">
+          <div className="flex-1 px-10 py-6 overflow-y-auto flex flex-col justify-center relative z-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlideIndex}
@@ -212,19 +244,19 @@ export function PresentationDeck() {
               >
                 {/* Cover Slide Layout */}
                 {currentSlide.type === 'cover' && (
-                  <div className="text-center max-w-4xl mx-auto space-y-6">
+                  <div className="text-center max-w-5xl mx-auto space-y-6">
                     <div className="flex justify-center mb-2">
-                      <PemdaLogo className="w-28 h-28 shadow-xl ring-4 ring-amber-400/30" />
+                      <PemdaLogo className="w-32 h-32 shadow-xl ring-4 ring-amber-400/30" />
                     </div>
                     <div className="space-y-3">
                       <span className="inline-block px-4 py-1 text-xs font-bold tracking-widest bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 rounded-full uppercase">
                         {currentSlide.category}
                       </span>
-                      <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
+                      <h2 className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
                         {currentSlide.title}
                       </h2>
                       {currentSlide.subtitle && (
-                        <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                        <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
                           {currentSlide.subtitle}
                         </p>
                       )}
@@ -356,7 +388,7 @@ export function PresentationDeck() {
 
                 {/* Conclusion / Summary Layout */}
                 {currentSlide.type === 'conclusion' && (
-                  <div className="space-y-6 max-w-4xl mx-auto">
+                  <div className="space-y-6 max-w-5xl mx-auto">
                     <div className="space-y-1 text-center">
                       <div className="flex justify-center mb-2">
                         <PemdaLogo className="w-14 h-14" />
@@ -390,7 +422,7 @@ export function PresentationDeck() {
           </div>
 
           {/* Slide Footer / Navigation Controls */}
-          <div className="px-8 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-900/90 relative z-10">
+          <div className="px-10 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-900/90 relative z-10">
             <div className="flex items-center gap-3">
               <BerAkhlakLogo className="scale-90 origin-left hidden sm:flex" />
               <span className="text-xs text-slate-500 hidden md:inline">
@@ -431,7 +463,7 @@ export function PresentationDeck() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="no-print w-full max-w-6xl mt-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 p-4 rounded-xl shadow-lg flex items-start gap-3"
+              className="no-print w-full max-w-7xl mt-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 p-4 rounded-xl shadow-lg flex items-start gap-3"
             >
               <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
               <div className="flex-1">
@@ -452,6 +484,67 @@ export function PresentationDeck() {
           )}
         </AnimatePresence>
       </main>
+
+      {/* PRINT-ONLY CONTAINER: 2 slides per page, exactly 5 pages for 10 slides */}
+      <div className="print-only-container hidden print:block">
+        {Array.from({ length: Math.ceil(slides.length / 2) }).map((_, pageIdx) => (
+          <div key={pageIdx} className="print-page flex flex-col justify-between h-screen w-full page-break-after">
+            {[0, 1].map(offset => {
+              const slideIdx = pageIdx * 2 + offset;
+              const s = slides[slideIdx];
+              if (!s) return null;
+              return (
+                <div key={s.id} className="print-slide-box border border-slate-300 p-6 rounded-xl bg-white flex flex-col justify-between h-[48%] mb-4">
+                  <div className="flex items-center justify-between border-b pb-2 mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-blue-800 uppercase">{s.category}</span>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-slate-600">Slide {s.id} / {slides.length}</span>
+                  </div>
+
+                  <div className="flex-1 flex flex-col justify-center">
+                    <h3 className="text-lg font-serif font-bold text-slate-900 mb-2">{s.title}</h3>
+                    {s.subtitle && <p className="text-xs text-slate-600 mb-3">{s.subtitle}</p>}
+
+                    {s.cards && (
+                      <div className="grid grid-cols-3 gap-3">
+                        {s.cards.map((c, cIdx) => (
+                          <div key={cIdx} className="bg-slate-50 p-3 rounded border text-[10px]">
+                            <div className="font-bold text-blue-900 mb-1">{c.title}</div>
+                            <div className="text-slate-700 leading-tight">{c.desc}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {s.tableRows && (
+                      <table className="w-full text-[10px] border-collapse">
+                        <thead>
+                          <tr className="bg-blue-900 text-white">
+                            {s.tableHeaders?.map((th, i) => <th key={i} className="p-1.5">{th}</th>)}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.tableRows.map((r, rI) => (
+                            <tr key={rI} className="border-b">
+                              {r.map((cell, cI) => <td key={cI} className="p-1.5 text-slate-800">{cell}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+
+                  <div className="border-t pt-2 flex items-center justify-between text-[9px] text-slate-500">
+                    <span>Seleksi JPTP Kepala BKPSDM Kab. Jayapura 2026 · Maikel Paul Wally, S.Pd., M.Pd</span>
+                    <span>Pemerintah Kabupaten Jayapura</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
 
       {/* Slide Grid Overview Modal Drawer */}
       {isGridOpen && (
