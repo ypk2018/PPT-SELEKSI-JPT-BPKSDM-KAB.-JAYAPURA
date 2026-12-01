@@ -46,11 +46,17 @@ export function PresentationDeck() {
   }, [isTimerRunning]);
 
   const nextSlide = () => {
-    setCurrentSlideIndex(prev => Math.min(prev + 1, slides.length - 1));
+    setCurrentSlideIndex(prev => {
+      const next = Math.min(prev + 1, slides.length - 1);
+      return next;
+    });
   };
 
   const prevSlide = () => {
-    setCurrentSlideIndex(prev => Math.max(prev - 1, 0));
+    setCurrentSlideIndex(prev => {
+      const next = Math.max(prev - 1, 0);
+      return next;
+    });
   };
 
   // Keyboard navigation
@@ -227,7 +233,7 @@ export function PresentationDeck() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-sm md:text-base font-mono font-bold px-4 py-1.5 bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-200 rounded-full border border-blue-300 dark:border-blue-700">
+              <span className="text-sm md:text-base font-mono font-extrabold px-4 py-1.5 bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-200 rounded-full border-2 border-blue-400 dark:border-blue-600 shadow-sm">
                 Slide {currentSlideIndex + 1} / {slides.length}
               </span>
             </div>
@@ -444,7 +450,7 @@ export function PresentationDeck() {
                 <span>Sebelumnya</span>
               </button>
 
-              <span className="text-sm md:text-base font-mono font-extrabold text-slate-900 dark:text-white px-3">
+              <span className="text-sm md:text-base font-mono font-extrabold text-slate-900 dark:text-white px-3 bg-blue-100 dark:bg-blue-950 py-1 rounded-lg border border-blue-300">
                 {currentSlideIndex + 1} / {slides.length}
               </span>
 
